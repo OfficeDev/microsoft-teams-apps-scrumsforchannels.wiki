@@ -1,5 +1,3 @@
-# Deployment Guide[](https://msteams-captain.visualstudio.com/xGrowth%20App%20Templates/_git/msteams-app-scrum?path=%2FWiki%2FDeploymentGuide.md&_a=preview&anchor=deployment-guide)
-
 **Prerequisites**
 
 To begin, you will need:
@@ -11,7 +9,7 @@ To begin, you will need:
     -   Azure storage account
     -   Application Insights
     -   A channel in Microsoft Teams with group of members. (You can add and remove members later!)
-    -   A copy of the Scums for Channels bot GitHub  [repo](https://github.com/OfficeDev/microsoft-teams-app-scrumstatus)
+    -   A copy of the Scrums for Channels bot GitHub  [repo](https://github.com/OfficeDev/microsoft-teams-apps-scrumsforchannels)
     
 **Step 1: Register Azure AD applications**
 
@@ -122,9 +120,9 @@ Create Teams app package: to install in channel.
 
 5.  Change the <botId> placeholder to your Azure AD application's ID from above. This is the same GUID that you entered in the template under "Bot Client ID".
     
-6.  In the "validDomains" section, replace the <appDomain> with your Bot App Service's domain. This will be [BaseResourceName].azurewebsites.net. For example if you chose "scrumstatusbot" as the base name, change the placeholder to  [scrumstatusbot.azurewebsites.net](http://scrumstatusbot.azurewebsites.net/)  .
+6.  In the "validDomains" section, replace the <appDomain> with your Bot App Service's domain. This will be [BaseResourceName].azurewebsites.net. For example if you chose "scrumstatusbot" as the base name, change the placeholder to [scrumstatusbot.azurewebsites.net](http://scrumstatusbot.azurewebsites.net/).
     
-	[[/Images/Manifest.png|Manifest]]
+
 
 7.  Create a ZIP package with the manifest.json, color.png and outline.png. The two image files are the icons for your app in Teams.
     
