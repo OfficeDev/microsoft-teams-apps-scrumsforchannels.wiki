@@ -40,4 +40,4 @@ Scheduler job runs hourly and schedules scrums for the next 60 mins. It must be 
 
 # Didn't find your problem here?**
 
-Please, report the issue [here](https://github.com/OfficeDev/microsoft-teams-app-<<To-Do>>/issues/new)
+Please, report the issue [here](https://github.com/OfficeDev/microsoft-teams-apps-scrumsforchannels/issues/new)

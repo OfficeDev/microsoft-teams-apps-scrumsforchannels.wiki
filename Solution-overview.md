@@ -63,7 +63,8 @@ For nuget referece click [here](https://www.nuget.org/packages/ClosedXML/)
    - Settings command will open a task module to everyone in the team and shows the list of all the scrum teams that have been created against a particular channel.
    - “+ Add a new scrum”: This button allows a new row to be created at the end of the grid, where you will be able to create a new team.
   
-![ScrumSetting](/wiki/images/SettingsScreen.png)
+
+[[/Images/SettingsScreen.png|Settings screen]]
 
  **Start scrum scenario**  
 - Bot auto starts the scrum based on the day and time trigger. Before starting the scrum, bot will validate the scrum member list against the list of members in the team.
@@ -73,12 +74,13 @@ For nuget referece click [here](https://www.nuget.org/packages/ClosedXML/)
   For example, the scrum card is scheduled at 12 pm IST and its respective UTC hour i.e. 6 AM is stored. Since the storage call is scheduled at every hour so at 5 AM system's local time, it fetches all the scrum that are scheduled at UTC hour 6 AM. When the time is elapsed, the scrum cards are sent to respective channels.
 - When a scrum is started, a notification will be sent to the user. When a user adds his/her updates to the scrum, the corresponding card for the user will be updated.
 
-![ScrumStarted](/wiki/images/ScrumStatus.png)
+
+[[/Images/ScrumStatus.png|Scrum start]]
 
 - Update scrum
   - Update scrum button invokes a task module that renders an adaptive card with 3 input fields for providing scrum updates.
 
-![UpdateStatus](/wiki/images/UpdateStatus.png)
+[[/Images/UpdateStatus.PNG|Update status]]
 
   - Invoke type is ‘task/fetch’.
 
@@ -89,10 +91,10 @@ For nuget referece click [here](https://www.nuget.org/packages/ClosedXML/)
 
   - Scrum details will open a task module that will show the daily status for all the team members in that scrum team
 
-![ScrumDetails1](/wiki/images/ScrumDetails.png)
+[[/Images/ScrumDetails.png|Scrum Details]]
 
 - End scrum
 
   - Clicking this button will close the scrum for the day and will disable entering/updating statuses for anyone.
  
-![EndScrum](/wiki/images/EndScrum.png)
+[[/Images/EndScrum.png|End Scrum]]

@@ -19,16 +19,18 @@ An end-user interacting with Scrums for Channels Bot:
 
 **Configure scrums**
 
-![Settings screen](/wiki/images/SettingsScreen.png)
+[[/Images/SettingsScreen.png|Settings screen]]
 
 **Provide your updates when a scrum is active**
 
-![Scrum status](/wiki/images/ScrumStatus.png)
+
+[[/Images/ScrumStatus.png|Scrum status]]
 
 
 **View details updated by you and others**
 
-![Scrum details ](/wiki/images/ScrumDetails.png)
+
+[[/Images/ScrumDetails.png|Scrum details]]
 
 
 
