@@ -1,5 +1,3 @@
-﻿# Data stores
-
 The app uses the following data store:
 
 **Azure Storage Account**
