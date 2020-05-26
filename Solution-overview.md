@@ -41,18 +41,18 @@ The  **Scrum for Channels Bot**  application has the following main capabilities
 
 **Technical specifications:**
 
-**Microsoft graph APIs**
+**Microsoft Graph APIs**
 
 Application gets the drive details mainly drive id and post the excel to respective channel which requires application permissions as Files.Read.All, Files.ReadWrite.All, Sites.Read.All,Sites.ReadWrite.All .
-Drive id obtained from get call api is passed to create excel post api call.
-Group id is obtained from the channel link which is stored in the storage as AADGroup id.
+Drive id obtained from get call API is passed to create excel post API call.
+Group id is obtained from the channel link which is stored in the storage as Azure AD group id.
 
 |Sr. No.| Use Case | API|
 |--|--|--|
-|1. | Get drive id of team to export file at this drive in share point| GET [https://graph.microsoft.com/v1.0/groups/{groupId}/drive](https://graph.microsoft.com/v1.0/groups/%7BgroupId%7D/drive "https://graph.microsoft.com/v1.0/groups/%7bgroupid%7d/drive")
-|2. | Create xlsx file and upload on sharepoint | POST [https://graph.microsoft.com/v1.0/drives/{driveId}/root:{FilePath}:/content](https://graph.microsoft.com/v1.0/drives/%7BdriveId%7D/root:%7BFilePath%7D:/content "https://graph.microsoft.com/v1.0/drives/%7bdriveid%7d/root:%7bfilepath%7d:/content")
+|1. | Get drive id of team to export file at this drive in SharePoint | GET [https://graph.microsoft.com/v1.0/groups/{groupId}/drive](https://graph.microsoft.com/v1.0/groups/%7BgroupId%7D/drive "https://graph.microsoft.com/v1.0/groups/%7bgroupid%7d/drive")
+|2. | Create xlsx file and upload on SharePoint | POST [https://graph.microsoft.com/v1.0/drives/{driveId}/root:{FilePath}:/content](https://graph.microsoft.com/v1.0/drives/%7BdriveId%7D/root:%7BFilePath%7D:/content "https://graph.microsoft.com/v1.0/drives/%7bdriveid%7d/root:%7bfilepath%7d:/content")
 
-ClosedXml Nuget package - We are using this nuget package to create excel workbook. We create memory stream and write stream to sharepoint.
+ClosedXml Nuget package - Application is using nuget package to create excel workbook which is created as memory stream and write to SharePoint.
 
 For nuget referece click [here](https://www.nuget.org/packages/ClosedXML/)
 
