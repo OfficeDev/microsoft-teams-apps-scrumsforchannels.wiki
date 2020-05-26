@@ -2,13 +2,14 @@ The app uses the following data store:
 
 **Azure Storage Account**
 - [Table] Stores the information of scrum configured in teams.
-- [Table] Stores information of scrum card .
+- [Table] Stores information of scrum card.
 - [Table] Stores updated scrum details.
 
-All these resources are created in your Azure subscription. None are hosted directly by Microsoft.
-# [](/wiki/Datastore#storage-account)Storage account
-## [](/wiki/Datastore#configurationinfo-table)Scrum Table
-The **Scrum** table stores the conversation state like conversation id, members in group chat, scrum activity status, etc. The table has following rows :
+All these resources are created in Azure subscription. None are hosted directly by Microsoft.
+## Storage account
+
+### Scrum Table
+The **Scrum** table stores the conversation state like conversation id, team members, scrum activity status, etc. The table has following rows:
 
  Attribute | Comment |
 |--|--|
@@ -27,9 +28,9 @@ The **Scrum** table stores the conversation state like conversation id, members 
 |AADGroupID| Azure Active Directory group Id in which bot is installed|
 |MembersActivityIdMap| Deserialized JSON of user mapping corresponding to their activity id. {“guid”:”member AadObjectId”}|
 
-ScrumMaster table
--
-The **Scrum master** table stores the conversation state like conversation id, members in group chat, scrum activity status, etc. The table has following rows :
+### ScrumMaster table
+
+The **ScrumMaster** table stores the conversation state like conversation id, members in group chat, scrum activity status, etc. The table has following rows :
 
  Attribute | Comment |
 |--|--|
@@ -50,8 +51,8 @@ The **Scrum master** table stores the conversation state like conversation id, m
 |AADGroupID|Azure active directory group id in which bot is installed|
 |ServiceURL|Service URL of activity|
 
-ScrumStatus table
--
+### ScrumStatus table
+
 The **ScrumStatus** table stores the conversation state like conversation id, members in group chat, scrum activity status, etc. The table has following rows :
 
  Attribute | Comment |
