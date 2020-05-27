@@ -1,4 +1,4 @@
-**Scrums for Channels**
+## Scrums for Channels App Template
 
 Scrums for Channels is a simple scrum assistant bot that enables users to run and schedule stand-up meetings and provide an easy way to share daily updates. The bot works in team channels and all members who have been added to a scrum team can participate in the scrum.
 The bot works great for teams that have members participating from varied geographical locations, different time zones or even fully remote teams. 
