@@ -38,6 +38,6 @@ Please go to app-insights and check for errors.
 Scheduler job runs every 30 minutes and schedules scrums for the next 30 minutes. It must be possible that you just missed the scheduler run. As a recommendation, please ensure to schedule scrums atleast 15 minutes in advance.
 
 
-# Didn't find your problem here?**
+# Didn't find your problem here?
 
 Please, report the issue [here](https://github.com/OfficeDev/microsoft-teams-apps-scrumsforchannels/issues/new)
