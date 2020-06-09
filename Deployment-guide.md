@@ -9,7 +9,7 @@ To begin, you will need:
     -   Azure storage account
     -   Application Insights
     -   A channel in Microsoft Teams with group of members. (You can add and remove members later!)
-    -   A copy of the Scrums for Channels bot GitHub  [repo](https://github.com/OfficeDev/microsoft-teams-apps-scrumsforchannels)
+    -   A copy of the Scrums for Channels app in GitHub  [repo](https://github.com/OfficeDev/microsoft-teams-apps-scrumsforchannels)
     
 **Step 1: Register Azure AD applications**
 
@@ -19,7 +19,7 @@ Register one Azure AD applications in your tenant's directory
     
 2.  Click on "New registration", and create an Azure AD application.
     
-    -   **Name**: The name of your Teams app - if you are following the template for a default deployment, we recommend "Scrum Status Bot".
+    -   **Name**: The name of your Teams app - if you are following the template for a default deployment, we recommend "Scrums for Channels app".
     -   **Supported account types**: Select "Accounts in any organizational directory (Any Azure AD directory - Multitenant)"
     -   Leave the "Redirect URI" field blank.
 
@@ -101,8 +101,8 @@ Make sure that the values are copied as-is, with no extra spaces. The template c
 10.  Click on "Purchase" to start the deployment.
 11.  Wait for the deployment to finish. You can check the progress of the deployment from the "Notifications" pane of the Azure Portal. It can take more than 10 minutes for the deployment to finish.
 12.  Once the deployment has finished, you would be directed to a page that has the following fields:
-        -   BotId: This is the Microsoft Application ID for the Scrum Status Bot.
-        -   AppDomain: This is the base domain for the Scrum Status Bot.
+        -   BotId: This is the Microsoft Application ID for the Scrum Status App.
+        -   AppDomain: This is the base domain for the Scrum Status App.
 
 **Step 3: Create the Teams app packages**
 
@@ -136,4 +136,4 @@ Create Teams app package: to install in channel.
 2.  You can also upload it to your tenant's app catalog, so that it can be available for everyone in your tenant to install. See  [here](https://docs.microsoft.com/en-us/microsoftteams/tenant-apps-catalog-teams)
     - Click on the menu section of the installed scrum status v1 app in the  app catalog and click on update.
     - Now upload the scrum status v2 manifest.
-3.  Install the scrum status bot (the ScrumStatusBot.zip package) to your channel.
+3.  Install the Scrum for Channels App (the Scrums for Channels app.zip package) to your channel.

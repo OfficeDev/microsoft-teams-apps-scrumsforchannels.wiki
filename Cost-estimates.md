@@ -2,7 +2,7 @@
 
 The estimate below assumes:
 
--   Scrum Status bot is installed in ~500 channel chats
+-   Scrum for Channels app is installed in ~500 channel chats
 -   1 scrum is running each day in each channel chat 
 
 ## [](/wiki/costestimate#sku-recommendations)SKU recommendations
