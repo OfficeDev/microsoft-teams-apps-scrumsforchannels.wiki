@@ -2,27 +2,25 @@
 
 To begin, you will need:
 
--   An Azure subscription where you can create the following resources:
+-   An Azure subscription where you can create the following kinds of resources:
      -  App service
      -  App service plan
      -  Bot channels registration
     -   Azure storage account
     -   Application Insights
-    -   A channel in Microsoft Teams with a group of members (you can add and remove members later)
-    -   A copy of the Scrums for Channels app in GitHub  [repo](https://github.com/OfficeDev/microsoft-teams-apps-scrumsforchannels)
+    -   A channel in Microsoft Teams with group of members. (You can add and remove members later!)
     
-**Step 1: Register Azure AD applications**
+## Step 1: Register Azure AD applications
 
 Register one Azure AD applications in your tenant's directory
 
-1.  Log in to the Azure Portal for your subscription, and go to the "App registrations" blade  [here](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/RegisteredApps).
+1.  Log in to the Azure Portal for your subscription, and go to the "App registrations" blade  [here](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/RegisteredApps)  .
     
 2.  Click on "New registration", and create an Azure AD application.
     
     -   **Name**: The name of your Teams app - if you are following the template for a default deployment, we recommend "Scrums for Channels app".
     -   **Supported account types**: Select "Accounts in any organizational directory (Any Azure AD directory - Multitenant)"
     -   Leave the "Redirect URI" field blank.
-
    
 	[[/Images/multitenant_app_creation.png|Azure AD App registration]]
 
@@ -31,109 +29,83 @@ Register one Azure AD applications in your tenant's directory
 
 	[[/Images/azure-config-app-step3.png|[Azure AD Overview page]]
 
-5.  On the side rail in the Manage section, navigate to the "Certificates & secrets" section. In the Client secrets section, click on "+ New client secret". Add a description (Name of the secret) for the secret and select an expiry time (As per the requirement). Click "Add".
-
-    
+5.  On the side rail in the Manage section, navigate to the "Certificates & secrets" section. In the Client secrets section, click on "+ New client secret". Add a description (Name of the secret) for the secret and select an expiry time as Never. Click "Add".
+  
 	[[/Images/multitenant_app_secret.png|[Multitenant app secret]]
 
 6.  Once the client secret is created, copy its  **Value**; we will need it later.
 
-    At this point you have 2 unique values:
+    At this point you have 3 unique values:
 
     -   Application (client) ID for the bot
     -   Client secret for the bot
     -   Directory (tenant) ID
+
 We recommend that you copy these values into a text file, using an application like Notepad. We will need these values later.
 
-7. Go to API permissions, the below Application permissions needs to be granted:
+## Step 2: Deploy to your Azure subscription
 
-    - Files.Read.All
-
-    - Files.ReadWrite.All
-
-    - Sites.Read.All
-
-    - Sites.ReadWrite.All
-
-**Step 2: Deploy to your Azure subscription**
-
-1. Disconnect the scrum status v1 app service from the corresponding repository. For this, follow below steps:
-    - Go to app service -> Deployment centre -> Disconnect (from the upper menu)
-
-2.  Click on the "Deploy to Azure" button below.
+1.  Click on the "Deploy to Azure" button below.
 
 [![Deploy to Azure](https://camo.githubusercontent.com/8305b5cc13691600fbda2c857999c4153bee5e43/68747470733a2f2f617a7572656465706c6f792e6e65742f6465706c6f79627574746f6e2e706e67)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FOfficeDev%2Fmicrosoft-teams-apps-scrumsforchannels%2Fmaster%2FDeployment%2Fazuredeploy.json)
 
-3.  When prompted, log in to your Azure subscription.
-4.  Azure will create a "Custom deployment" based on the ARM template and ask you to fill in the template parameters.
-5.  Select a subscription and resource group.
+1.  Log in to your Azure subscription.
+1.  Azure will create a "Custom deployment" based on the ARM template and ask you to fill in the template parameters.
+1.  Select a subscription and resource group.
 
     -   We recommend creating a new resource group.
     
-    -   The resource group location MUST be in a datacenter that supports: Application Insights; Storage Account. For an up-to-date list, click  [here](https://azure.microsoft.com/en-us/global-infrastructure/services/?products=logic-apps%2Ccognitive-services%2Csearch%2Cmonitor)  , and select a region where the following services are available:
+    -   The resource group location MUST be in a data center that supports: Application Insights; Storage Account. For an up-to-date list, click [here](https://azure.microsoft.com/en-us/global-infrastructure/services/?products=logic-apps%2Ccognitive-services%2Csearch%2Cmonitor), and select a region where the following services are available:
     
     -   Application Insights
     
     -   Storage Account
     
-
-6.  Enter a "Base Resource Name", which the template uses to generate names for the other resources.
-
-    -   The app service names [Base Resource Name] should be given same as for scrum status v1 resources.
-    -   Remember the base resource name that you selected. We will need it later.
-
-
-7.  Fill in the various IDs in the template:
+1.  Fill in the various IDs in the template:
     
-    - **Bot Client ID**: This should be given same as that of scrum status v1.
-    
-    - **Bot Client Secret**: This should be given same as that of scrum status v1.
-    
-    - **Tenant Id**: The tenant ID of Bot
+    - **Base Resource Name**: The base resource name for e.g. contoso-scrumsforchannels
+    - **Bot Client ID**: The application (client) ID of the Microsoft Teams Bot app (this should be the same client id created in Step 1)
+    - **Bot Client Secret**: The client secret of the Microsoft Teams Bot app (this should be same as client secret created in Step 1)
+    - **Tenant Id**: The tenant ID where Azure subscription is running
+    - **Enable Scrum Export**: This is an optional parameter default set to false. Changing it to true will enable monthly export of scrum every 30 days which requires application permission of Files.ReadWrite.All. 
 
-    - **Storage account**: This should be same as the storage name of scrum status v1.
-    
-
-Make sure that the values are copied as-is, with no extra spaces. The template checks that GUIDs are exactly 36 characters.
-
-8.  If you wish to change the app name, description, and icon from the defaults, modify the corresponding template parameters.
-9.  Agree to the Azure terms and conditions by clicking on the check box "I agree to the terms and conditions stated above" located at the bottom of the page.
-10.  Click on "Purchase" to start the deployment.
-11.  Wait for the deployment to finish. You can check the progress of the deployment from the "Notifications" pane of the Azure Portal. It can take more than 10 minutes for the deployment to finish.
+1.  If you wish to change the app name, description, and icon from the defaults, modify the corresponding template parameters.
+1.  Agree to the Azure terms and conditions by clicking on the check box "I agree to the terms and conditions stated above" located at the bottom of the page.
+1.  Click on "Purchase" to start the deployment.
+1.  Wait for the deployment to finish. You can check the progress of the deployment from the "Notifications" pane of the Azure Portal. It can take more than 10 minutes for the deployment to finish.
 12.  Once the deployment has finished, you would be directed to a page that has the following fields:
-        -   BotId: This is the Microsoft Application ID for the Scrum Status App.
-        -   AppDomain: This is the base domain for the Scrum Status App.
+        -   BotId: This is the Microsoft Application ID for the Scrums for Channels App.
+        -   AppDomain: This is the base domain for the Scrums for Channels App.
 
-**Step 3: Create the Teams app packages**
+## Step 3: Create the Teams app packages
 
 Create Teams app package: to install in channel.
 
 1.  Open the Manifest\manifest.json file in a text editor.
-2.  Replace the application id with the scrum status v1 manifest application id.
-3.  Give the version as 2.0.0 .
-4.  Change the placeholder fields in the manifest to values appropriate for your organization.
+2. Change the placeholder fields in the manifest to values appropriate for your organization.
 
-    -   [developer.name](http://developer.name/)  ([What's this?](https://docs.microsoft.com/en-us/microsoftteams/platform/resources/schema/manifest-schema#developer)  )
-    -   developer.websiteUrl
-    -   developer.privacyUrl
-    -   developer.termsOfUseUrl
+* `developer.name` ([What's this?](https://docs.microsoft.com/en-us/microsoftteams/platform/resources/schema/manifest-schema#developer))
 
-5.  Change the <botId> placeholder to your Azure AD application's ID from above. This is the same GUID that you entered in the template under "Bot Client ID".
-    
-6.  In the "validDomains" section, replace the <appDomain> with your Bot App Service's domain. This will be [BaseResourceName].azurewebsites.net. For example if you chose "scrumstatusbot" as the base name, change the placeholder to [scrumstatusbot.azurewebsites.net](http://scrumstatusbot.azurewebsites.net/).
-    
+* `developer.websiteUrl`
 
+* `developer.privacyUrl`
 
-7.  Create a ZIP package with the manifest.json, color.png and outline.png. The two image files are the icons for your app in Teams.
-    
+* `developer.termsOfUseUrl`
 
-    -   Name this package ScrumStatus.zip.
-    -   Make sure that the 3 files are the  _top level_  of the ZIP package, with no nested folders.
+3. Change the `<<botId>>` placeholder to your Azure AD application's ID from above. This is the same GUID that you entered in the template under "Bot Client ID".
 
-**Step 4: Run the apps in Microsoft Teams**
+4. In the "validDomains" section, replace the `<<appDomain>>` with your Bot App Service's domain. This will be `[BaseResourceName].azurewebsites.net`. For example if you chose "scrumsforchannels" as the base name, change the placeholder to `contosofaqplus.azurewebsites.net`.
+
+5. Save and Rename `manifest.json` file to a file named `manifest.json`.
+
+6. Create a ZIP package with the `manifest.json`,`color.png`, and `outline.png`. The two image files are the icons for your app in Teams.
+* Name this package `scrumsforchannels.zip`, so you know that this is the app for end-users.
+* Make sure that the 3 files are the _top level_ of the ZIP package, with no nested folders.
+
+## Step 4: Run the apps in Microsoft Teams
 
 1.  If your tenant has sideloading apps enabled, you can install your app by following the instructions  [here](https://docs.microsoft.com/en-us/microsoftteams/platform/concepts/apps/apps-upload#load-your-package-into-teams)
+
 2.  You can also upload it to your tenant's app catalog, so that it can be available for everyone in your tenant to install. See  [here](https://docs.microsoft.com/en-us/microsoftteams/tenant-apps-catalog-teams)
-    - Click on the menu section of the installed scrum status v1 app in the  app catalog and click on update.
-    - Now upload the scrum status v2 manifest.
+
 3.  Install the Scrum for Channels App (the Scrums for Channels app.zip package) to your channel.
