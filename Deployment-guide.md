@@ -2,20 +2,20 @@
 
 To begin, you will need:
 
--   An Azure subscription where you can create the following kinds of resources:
+-   An Azure subscription where you can create the following resources:
      -  App service
      -  App service plan
      -  Bot channels registration
     -   Azure storage account
     -   Application Insights
-    -   A channel in Microsoft Teams with group of members. (You can add and remove members later!)
+    -   A channel in Microsoft Teams with a group of members (you can add and remove members later)
     -   A copy of the Scrums for Channels app in GitHub  [repo](https://github.com/OfficeDev/microsoft-teams-apps-scrumsforchannels)
     
 **Step 1: Register Azure AD applications**
 
 Register one Azure AD applications in your tenant's directory
 
-1.  Log in to the Azure Portal for your subscription, and go to the "App registrations" blade  [here](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/RegisteredApps)  .
+1.  Log in to the Azure Portal for your subscription, and go to the "App registrations" blade  [here](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/RegisteredApps).
     
 2.  Click on "New registration", and create an Azure AD application.
     
