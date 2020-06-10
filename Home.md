@@ -30,6 +30,8 @@ Here are some screenshots of a user interacting with Scrums for Channels :
 
 [[/Images/ScrumDetails.png|Scrum details]]
 
+If you need to conduct a scrum in a Teams group chat instead of a channel, consider the [Scrums for Group Chat](https://github.com/OfficeDev/microsoft-teams-apps-scrumsforgroupchat) app template.
+
 
 - [Solution overview](https://github.com/OfficeDev/microsoft-teams-app-scrumstatus/wiki/Solution-Overview)
 
