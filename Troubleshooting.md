@@ -21,7 +21,7 @@ Either register a new Microsoft Azure AD application or delete the bot registrat
 
 ## Problems in bot application
 
-**1. If facing any issues related to bot.**
+**1. If facing any issues related to the bot.**
 
 **Fix**
 
@@ -35,7 +35,7 @@ Please go to app-insights and check for errors.
 
 **Fix**
 
-Scheduler job runs every 30 minutes and schedules scrums for the next 30 minutes. It must be possible that you just missed the scheduler run. As a recommendation, please ensure to schedule scrums atleast 15 minutes in advance.
+Scheduler job runs every 30 minutes and schedules scrums for the next 30 minutes. It must be possible that you just missed the scheduler run. As a recommendation, please ensure to schedule scrums at least 15 minutes in advance.
 
 
 # Didn't find your problem here?
