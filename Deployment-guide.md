@@ -128,7 +128,7 @@ Create Teams app package: to install in channel.
     
 4.  In the "validDomains" section, replace the <<appDomain>> with your Bot App Service's domain. This will be [BaseResourceName].azurewebsites.net. For example if you chose "scrumstatusbot" as the base name, change the placeholder to  [scrumstatusbot.azurewebsites.net](http://scrumstatusbot.azurewebsites.net/)  .
     
-     [[/Images/Manifest.png|Manifest]]
+     [[/Images/Manifest.PNG|Manifest]]
 
 7.  Create a ZIP package with the manifest.json, color.png and outline.png. The two image files are the icons for your app in Teams.
     
